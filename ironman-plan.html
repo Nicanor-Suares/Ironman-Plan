@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironman Training Plan — Nov 1, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0e14;
+  --card: #151821;
+  --card-hover: #1a1e2a;
+  --border: #252a37;
+  --text: #e4e4e7;
+  --text-dim: #9196a1;
+  --text-muted: #5a5f6b;
+  --swim: #3b82f6;
+  --bike: #22c55e;
+  --run: #f97316;
+  --strength: #a855f7;
+  --brick: #ef4444;
+  --race: #eab308;
+  --rest: #4b5068;
+  --mobility: #14b8a6;
+  --accent: #6366f1;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+/* Header */
+header {
+  padding: 32px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.header-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.header-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* Stats Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-align: center;
+}
+.stat-value { font-size: 24px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); margin-top: 2px; }
+
+/* Progress Bar */
+.progress-bar-container { margin-bottom: 20px; }
+.progress-bar-bg {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Phase Navigation */
+.phase-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.phase-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-dim);
+  transition: all 0.2s;
+}
+.phase-pill:hover { border-color: var(--text-muted); color: var(--text); }
+.phase-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.filter-group h3 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.filter-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.filter-btn:hover { border-color: var(--text-muted); }
+.filter-btn.active { border-color: currentColor; }
+.filter-btn .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.filter-btn.active[data-sport="swim"] { color: var(--swim); }
+.filter-btn.active[data-sport="bike"] { color: var(--bike); }
+.filter-btn.active[data-sport="run"] { color: var(--run); }
+.filter-btn.active[data-sport="strength"] { color: var(--strength); }
+.filter-btn.active[data-sport="brick"] { color: var(--brick); }
+.filter-btn.active[data-sport="race"] { color: var(--race); }
+.filter-btn.active[data-sport="rest"] { color: var(--rest); }
+.filter-btn.active[data-sport="mobility"] { color: var(--mobility); }
+.filter-btn.active[data-status] { color: var(--accent); border-color: var(--accent); }
+
+/* Jump Button */
+.jump-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 28px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+  z-index: 50;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.jump-btn:hover { transform: translateY(-2px); }
+
+/* Week Cards */
+.week-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.week-card.current-week { border-color: var(--accent); box-shadow: 0 0 20px rgba(99,102,241,0.15); }
+.week-card.hidden { display: none; }
+
+.week-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.week-header:hover { background: var(--card-hover); }
+
+.week-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 28px;
+}
+.phase-badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+.week-theme { font-size: 13px; color: var(--text-dim); flex: 1; }
+.week-hours {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.week-progress-mini {
+  width: 40px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.week-progress-mini-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+.week-chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  font-size: 14px;
+}
+.week-card.expanded .week-chevron { transform: rotate(180deg); }
+
+.week-body { display: none; border-top: 1px solid var(--border); }
+.week-card.expanded .week-body { display: block; }
+
+/* Day Rows */
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+  min-height: 48px;
+}
+.day-row:last-child { border-bottom: none; }
+.day-row:hover { background: rgba(255,255,255,0.02); }
+.day-row.rest-day { opacity: 0.55; }
+
+.day-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 30px;
+}
+.day-date {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 20px;
+  color: var(--text-dim);
+}
+.sport-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+
+.workout-info {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.workout-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+.workout-item:hover { background: rgba(255,255,255,0.05); }
+.workout-name {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+.workout-dur {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.workout-sep { color: var(--text-muted); font-size: 10px; }
+
+.check-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  color: transparent;
+  font-size: 12px;
+}
+.check-btn:hover { border-color: var(--accent); }
+.check-btn.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  display: none;
+  justify-content: flex-end;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-panel {
+  width: 420px; max-width: 90vw;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  padding: 24px;
+  overflow-y: auto;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.modal-close {
+  background: none; border: none; color: var(--text-dim);
+  font-size: 20px; cursor: pointer; float: right; padding: 4px;
+}
+.modal-close:hover { color: var(--text); }
+.modal-sport { display: inline-block; margin-bottom: 12px; }
+.modal-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.modal-meta { font-size: 13px; color: var(--text-dim); margin-bottom: 16px; }
+.modal-desc {
+  font-size: 14px; line-height: 1.7;
+  white-space: pre-line;
+  color: var(--text-dim);
+  background: rgba(0,0,0,0.2);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.modal-complete-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-complete-btn:hover { background: var(--accent); color: #fff; }
+.modal-complete-btn.done { background: var(--accent); color: #fff; }
+
+/* Recovery week banner */
+.recovery-badge {
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Drag and Drop */
+.workout-item[draggable="true"] {
+  cursor: grab;
+}
+.workout-item.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+.day-row.drag-over {
+  background: rgba(99, 102, 241, 0.12) !important;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border-radius: 4px;
+}
+.day-row.drag-over-above {
+  box-shadow: inset 0 3px 0 0 var(--accent);
+}
+.drag-ghost {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  z-index: 200;
+  pointer-events: none;
+}
+.schedule-modified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--accent);
+  cursor: pointer;
+}
+.schedule-modified-badge:hover {
+  background: rgba(99, 102, 241, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  header h1 { font-size: 22px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .week-header { flex-wrap: wrap; padding: 10px 12px; }
+  .day-row { padding: 8px 12px; flex-wrap: wrap; }
+  .workout-name { max-width: 140px; }
+  .modal-panel { width: 100%; }
+  .filters { gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🏊🚴🏃 Ironman Training Plan</h1>
+    <div class="header-meta">
+      <span>📅 Nov 1, 2026</span>
+      <span>⏱ 30 Weeks</span>
+      <span>💪 Intermediate-Advanced</span>
+      <span>🎯 Sub-12:30 Ironman</span>
+      <span id="scheduleModBadge"></span>
+    </div>
+  </header>
+
+  <div class="stats-bar" id="statsBar"></div>
+  <div class="progress-bar-container">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  </div>
+  <div class="phase-nav" id="phaseNav"></div>
+  <div class="filters" id="filters">
+    <div class="filter-group">
+      <h3>Filter by Sport</h3>
+      <div class="filter-pills" id="sportFilters"></div>
+    </div>
+    <div class="filter-group">
+      <h3>Filter by Status</h3>
+      <div class="filter-pills" id="statusFilters"></div>
+    </div>
+  </div>
+  <div id="weeksContainer"></div>
+</div>
+
+<button class="jump-btn" id="jumpBtn" onclick="jumpToCurrentWeek()">↓ Jump to This Week</button>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-panel" id="modalPanel">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ── Helpers ──
+function w(sport, name, dur, desc) { return { sport, name, dur, desc }; }
+const DAY_NAMES = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+const SPORT_COLORS = { swim:'#3b82f6', bike:'#22c55e', run:'#f97316', strength:'#a855f7', brick:'#ef4444', race:'#eab308', rest:'#4b5068', mobility:'#14b8a6' };
+const SPORT_ICONS = { swim:'🏊', bike:'🚴', run:'🏃', strength:'💪', brick:'🔥', race:'🏆', rest:'😴', mobility:'🧘' };
+const PHASE_COLORS = { 'MARATHON PREP':'#f97316', 'RECOVERY':'#64748b', 'BASE':'#3b82f6', 'BUILD':'#22c55e', 'PEAK':'#eab308', 'TAPER':'#a855f7', 'RACE WEEK':'#ef4444' };
+const PLAN_START = new Date(2026, 3, 6); // April 6, 2026
+const RACE_DATE = new Date(2026, 10, 1); // November 1, 2026
+
+// ── Workout Data: 30 Weeks ──
+const weeks = [
+// ═══════════════════════════════════════════════════════════════
+// PHASE 0: MARATHON PREP (Weeks 1-4)
+// ═══════════════════════════════════════════════════════════════
+{n:1, phase:'MARATHON PREP', theme:'Post-70.3 Return', recovery:false, days:[
+  [w('rest','Rest + Mobility',15,'Light mobility work.\nHip flexor stretch 60s/side\nPigeon pose 60s/side\nThoracic spine rotation 10/side\nFoam roll quads & calves')],
+  [w('swim','Aerobic Swim',50,'2000m total\nWU: 300 easy\nDrills: 4×50 (catch-up, fingertip drag, fist drill, sculling)\nMS: 4×200 @ Easy pace, 15s rest\n4×50 build (easy→fast), 15s rest\nCD: 200 easy')],
+  [w('run','Easy Return Run',35,'5km very easy.\nWalk breaks are fine — just test the legs.\nRPE: 3/10. Listen to your body.\nIf anything hurts, stop and walk home.')],
+  [w('swim','Easy Endurance Swim',45,'2000m total\nWU: 200 easy\nMS: 6×200 @ Easy, 15s rest\nDrills: 4×50 catch-up/sculling\nCD: 200 easy')],
+  [w('bike','Easy Spin',45,'Easy flat ride on MTB.\nOnly if legs feel good from the 70.3.\nRPE: 3-4/10. Conversational pace.\nIf tired, take the day off instead.')],
+  [w('run','Easy Run',55,'8km at easy pace (~6:30-6:45/km).\nNo pace pressure at all.\nRPE: 3-4/10.\nJust enjoy being back running.')],
+  [w('rest','Rest + Mobility',20,'Easy walk + full mobility routine (20min).\nHip flexors, pigeon, thoracic rotation,\nankle mobility, cat-cow.\nLegs up the wall 5 min.')]
+]},
+{n:2, phase:'MARATHON PREP', theme:'Rebuilding', recovery:false, days:[
+  [w('swim','Aerobic Endurance',55,'2500m total\nWU: 300 easy + 4×50 drills\nMS: 3×400 @ Easy, 20s rest\n4×50 build (easy→fast)\nCD: 200 easy')],
+  [w('run','Easy Run + Strides',55,'8km Easy (~6:15-6:30/km).\nFinish with 4×100m strides:\nAccelerate to fast (not sprint), hold 50m, decelerate.\nFull recovery walk between. Strides = relaxed speed.')],
+  [w('bike','Easy Ride',60,'60min easy flat ride.\nRPE: 4/10.'),
+   w('strength','Calisthenics (Light)',15,'Light session — ease back in.\nPull-ups 2×8, Dips 2×10\nAustralian rows 2×12\nPlank 2×30s, Dead bug 2×10/side')],
+  [w('swim','Easy Endurance',45,'2000m total\nWU: 200 easy\nMS: 800m continuous @ Easy\n4×100 @ Easy, 15s rest\nCD: 200 easy')],
+  [w('rest','Rest + Mobility',15,'Mobility routine 15min.')],
+  [w('run','Long Run',95,'14km Easy.\nStart very easy, settle into ~6:15-6:30/km.\nLast 2km at marathon effort (~5:30-5:40/km) — just a taste.\nHydrate before and during if warm.')],
+  [w('bike','Easy Spin + Calisthenics',80,'Bike: 60min easy MTB spin.\nThen 20min calisthenics:\nRing muscle-ups 2×5, Push-ups 2×15\nHanging knee raises 2×10')]
+]},
+{n:3, phase:'MARATHON PREP', theme:'Peak Run Week', recovery:false, days:[
+  [w('swim','Threshold Introduction',55,'2500m total\nWU: 300 easy + 4×50 drills\nPre: 4×100 descend (1 easy → 4 fast), 15s rest\nMS: 8×100 @ CSS pace (~2:12/100m), 10-15s rest\n4×50 easy\nCD: 200 easy')],
+  [w('run','Marathon Pace Run',65,'10km total:\n2km WU easy\n3km @ Marathon Pace (~5:30-5:45/km)\n3km Easy\n2km CD easy\nRPE during MP sections: 6/10.')],
+  [w('bike','Easy Ride',60,'60min easy MTB ride. RPE: 4/10.'),
+   w('strength','Strength A (Moderate)',15,'Moderate — bodyweight focus.\nPistol squats 2×6/leg\nSL Romanian DL 2×8/leg\nCalf raises (slow) 2×12\nPlank 2×40s')],
+  [w('swim','Easy Endurance',45,'2000m easy continuous swimming.\nRelaxed. Focus on long smooth strokes.\nNo intervals, just feel the water.')],
+  [w('rest','Complete Rest',0,'Complete rest. Sleep well. Tomorrow is the key run.')],
+  [w('run','Long Run (KEY) 🔑',140,'22km — longest run before the marathon.\nFirst 18km @ Easy (~6:15-6:30/km)\nLast 4km @ Marathon Pace (~5:30-5:40/km)\n\n🍽 NUTRITION PRACTICE:\nTake a gel at 45min and 1:30.\nDrink water every 20-30min.\nNote how your stomach feels.')],
+  [w('rest','Rest + Mobility',20,'Easy walk + full mobility routine.\nLegs up the wall. Foam roll everything.\nRelax. Big week done.')]
+]},
+{n:4, phase:'MARATHON PREP', theme:'Marathon Week 🏅', recovery:false, days:[
+  [w('swim','Easy Technique Swim',45,'2000m easy — drills focus.\nWU: 200\n8×50 alternating drill/swim\n4×200 easy pull\nCD: 200\nNothing hard. Stay loose.')],
+  [w('run','Shakeout + Strides',30,'5km easy + 4×100m strides.\nShake out the legs. Light and relaxed.\nNo fatigue. Just movement.')],
+  [w('rest','Rest + Mobility',15,'Light stretching only. 15min.\nStay off your feet. Hydrate. Eat well.')],
+  [w('run','Pre-Race Shakeout',15,'15min easy jog (2km) + 2 strides.\nVery short. Just activate the legs.')],
+  [w('race','🏅 MARATHON RACE',235,'MARATHON — May 1, 2026\n\nPACING:\nkm 0-5: 5:40-5:50/km (slow start)\nkm 5-25: 5:25-5:40/km (settle in)\nkm 25-35: 5:25-5:40/km (hold steady)\nkm 35-42: By feel — push if strong\n\nTarget: ~3:45-3:55\n\nNUTRITION:\n• Pre (3hr before): 100-150g carbs (oatmeal, banana, toast)\n• 30min before: half gel + sports drink sip\n• During: gel every 45min starting at km 8\n• Salt cap at km 15 and km 30\n• Water at every other aid station\n\n⚠️ This is a TRAINING RACE.\nThe Ironman is the A race.\nRun smart, finish healthy.')],
+  [w('rest','Post-Race Rest',0,'Walk, foam roll, stretch.\nCelebrate — you just ran a marathon! 🎉\nEat well. Hydrate. Sleep.')],
+  [w('rest','Full Rest',0,'Light walk if desired. Full rest.')]
+]},
+
+// ═══════════════════════════════════════════════════════════════
+// PHASE 1: RECOVERY (Weeks 5-6)
+// ═══════════════════════════════════════════════════════════════
+{n:5, phase:'RECOVERY', theme:'Full Recovery', recovery:true, days:[
+  [w('rest','Rest',0,'Sleep. Eat well. Your body is rebuilding.')],
+  [w('rest','Walk + Mobility',20,'Easy walk + mobility if feeling stiff.\nDon\'t force anything.')],
+  [w('swim','Easy Technique Swim',35,'1500m total\nWU: 200 easy\nDrills: 4×50 (catch-up, sculling)\nMS: 4×150 @ Easy, 20s rest\nCD: 200 easy\nNice and gentle.')],
+  [w('rest','Rest',0,'Full rest day.')],
+  [w('swim','Easy Endurance Swim',45,'2000m total\nWU: 200 easy + drills\nMS: 800m continuous @ Easy\n4×100 w/20s rest\nCD: 200 easy')],
+  [w('bike','Very Easy Spin',45,'Very easy flat ride. Just move the legs.\nRPE: 2-3/10.')],
+  [w('run','Run/Walk Return',30,'3km run / 1km walk / 3km run.\nGo by feel. No pressure whatsoever.')]
+]},
+{n:6, phase:'RECOVERY', theme:'Transition Week', recovery:false, days:[
+  [w('swim','Aerobic Swim',45,'2000m total\nWU: 300 easy + 4×50 drills\nMS: 4×200 @ Easy, 15s rest\n4×50 build\nCD: 200 easy')],
+  [w('run','Easy Run',42,'6km easy. Comfortable.\nCheck in with your body.\nHow do the legs feel?')],
+  [w('bike','Easy Ride',60,'60min easy ride. RPE: 4/10.'),
+   w('strength','Strength A (Light)',15,'Light — bodyweight only.\nPistol squats 2×6/leg\nSL RDL 2×8/leg\nCalves 2×12\nPlank 2×30s\nEase back in.')],
+  [w('swim','Easy Endurance',45,'2000m easy endurance.\nRelaxed swimming, smooth strokes.')],
+  [w('rest','Rest + Mobility',15,'Mobility routine. 15min.')],
+  [w('run','Easy Run',70,'10km easy.\nTest the legs for real distance.\nShould feel comfortable throughout.')],
+  [w('bike','Easy MTB Ride',75,'75min easy MTB ride. Enjoy it.\nExplore a new route if you want.')]
+]},
+
+// ═══════════════════════════════════════════════════════════════
+// PHASE 2: BASE BUILDING (Weeks 7-15)
+// ═══════════════════════════════════════════════════════════════
+{n:7, phase:'BASE', theme:'Base 1 — Establish Rhythm', recovery:false, days:[
+  [w('swim','Aerobic Endurance',55,'2500m total\nWU: 300 easy + 4×50 drills (catch-up, fingertip drag)\nMS: 4×300 @ Easy pace, 20s rest\nCD: 200 easy + 4×50 descend'),
+   w('mobility','Mobility',15,'Full mobility routine — 15min.')],
+  [w('run','Steady Run',50,'8km total:\n2km WU easy\n4km @ Steady effort (~5:50-6:10/km)\n2km CD easy\nRPE: 5/10 during steady section.')],
+  [w('bike','Moderate Ride',60,'60min moderate effort on MTB.\nInclude hills where possible.\nRPE: 5-6/10.'),
+   w('strength','Strength A',35,'Full lower body session (3 sets):\n1. Pistol squats 3×8/leg\n2. SL Romanian DL (10kg) 3×10/leg\n3. Calf raises (slow eccentric) 3×15\n4. Copenhagen adductors 3×15s/side\n5. SL hops (fwd + lateral) 2×8/leg\n6. Plank 3×45s\n7. Dead bug 2×12/side\n8. Side plank 2×30s/side'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Continuous Endurance',50,'2500m total\nWU: 200 easy\nMS: 1500m continuous @ Easy pace\nCD: 200 easy + 4×50 drills\nFocus: Build swim endurance. Stay relaxed.'),
+   w('run','Easy Run',32,'5km very easy (~6:30-6:45/km).\nRPE: 3/10. True recovery run.')],
+  [w('rest','Rest',0,'Full rest day. No training.')],
+  [w('bike','Long Ride (KEY) 🔑',120,'2hr MTB ride.\nFirst 30min easy warm-up.\nMiddle 60min steady effort.\nLast 30min easy.\nRPE: 4-5/10.\n\n🍽 START GUT TRAINING:\nBring a bottle with maltodextrin+fructose mix.\nAim for 30-40g carbs/hr. Sip regularly.\nNote: how does your stomach feel?'),
+   w('run','Brick Run',10,'10min easy jog right after getting off the bike.\nLegs will feel heavy — that\'s normal.\nJust get used to the bike→run transition.')],
+  [w('run','Long Run',88,'14km easy (~6:15-6:30/km).\nAll easy pace. Time on feet.\nRPE: 4/10.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets):\n1. Ring muscle-ups 3×5-8\n2. Ring dips 3×8-12\n3. Australian rows (feet elevated) 3×12\n4. Ring push-ups 3×15\n5. Band face pulls 2×15\n6. Hanging knee raises 2×10\n7. Bird dog 2×10/side')]
+]},
+{n:8, phase:'BASE', theme:'Base 2 — Building Volume', recovery:false, days:[
+  [w('swim','Threshold Introduction',55,'2500m total\nWU: 300 easy + 4×50 drills\nPre: 4×100 descend (easy→fast), 15s rest\nMS: 8×100 @ CSS pace (~2:12/100m), 10-15s rest\nCD: 200 easy\nCSS should feel "comfortably hard."'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Tempo Intervals',58,'9km total:\n2km WU easy\n4×800m @ Tempo (~5:05-5:20/km), 200m jog recovery\n2km CD easy\nRPE during intervals: 7/10.')],
+  [w('bike','Moderate Ride',60,'60min moderate effort on MTB.\nInclude some hills.\nRPE: 5-6/10.'),
+   w('strength','Strength A',35,'Full lower body (3 sets). Same as Wk 7.'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Moderate Repeats',50,'2500m total\nWU: 200 easy\nMS: 4×500 @ Easy pace, 15s rest\nCD: 200 easy\nFocus: Pacing consistency across all 500s.'),
+   w('run','Easy Run',32,'5km very easy. RPE: 3/10.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',135,'2hr 15min MTB ride.\nSteady effort throughout.\nRPE: 4-5/10.\n\n🍽 GUT TRAINING: 30-40g carbs/hr.\nMaltodextrin+fructose drink. Sip every 15min.'),
+   w('run','Brick Run',10,'10min easy jog off the bike.\nJust learn the transition feel.')],
+  [w('run','Long Run',100,'16km easy (~6:15-6:30/km).\nAll easy. Patient. Build the base.\nNo pushing.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets). Same as Wk 7.')]
+]},
+{n:9, phase:'BASE', theme:'Base 3 — Volume Increase', recovery:false, days:[
+  [w('swim','Pyramid Swim',55,'2800m total\nWU: 300 easy + 4×50 drills\nMS: 200-400-600-400-200 @ Easy/Steady, 20s rest\nCD: 200 easy with drills\nPyramid teaches pacing over changing distances.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Cruise Intervals',65,'10km total:\n2km WU easy\n4×1.2km @ Tempo (~5:05-5:20/km), 400m jog recovery\n2km CD easy\nRPE: 7/10 during intervals.')],
+  [w('bike','Moderate + Tempo',75,'75min on MTB.\nInclude 2×15min @ Tempo effort, 5min easy between.\nRPE during tempo: 7/10.'),
+   w('strength','Strength A',35,'Full lower body (3 sets).'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Continuous Build',55,'2800m total\nWU: 200 easy\nMS: 2000m continuous @ Easy\nCD: 200 easy + 4×50 drills\nLonger continuous swim — focus on breathing rhythm.'),
+   w('run','Easy Run',38,'6km very easy. RPE: 3/10.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',150,'2hr 30min MTB ride.\nSteady effort. Include some climbing if possible.\n\n🍽 GUT TRAINING: Aim for 40g carbs/hr.\nSip drink mix + try half a gel at the 1hr mark.'),
+   w('run','Brick Run',10,'10min easy jog off the bike.')],
+  [w('run','Long Run',115,'18km easy.\nFirst long run above half-marathon distance.\nPatient, easy pace.\nHydrate well before.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets).')]
+]},
+{n:10, phase:'BASE', theme:'Recovery Week 🔄', recovery:true, days:[
+  [w('swim','Easy Swim',45,'2000m easy technique.\nAll drills and easy swimming.\nNo hard effort.'),
+   w('mobility','Mobility',15,'Full mobility routine.')],
+  [w('run','Easy + Strides',40,'6km easy + 6×100m strides.\nStrides = fast but relaxed.\nFull recovery walk between.')],
+  [w('bike','Easy Spin',45,'45min easy flat spin.\nRPE: 3/10.'),
+   w('strength','Strength A (Light)',20,'Light — bodyweight only, 2 sets.\nNo plyometrics this week.')],
+  [w('swim','Easy Endurance',40,'2000m easy continuous.\nRelaxed. Smooth strokes.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Easy Ride',75,'1hr 15min easy ride.\nNo tempo. No hills if possible.\nRPE: 3-4/10.')],
+  [w('run','Easy Run',62,'10km easy.\nBody should feel fresh by now.'),
+   w('strength','Strength B (Light)',20,'Light upper body. 2 sets.')]
+]},
+{n:11, phase:'BASE', theme:'Base 4 — Rebuild Momentum', recovery:false, days:[
+  [w('swim','Aerobic Endurance',55,'2800m total\nWU: 300 easy + 4×50 drills\nMS: 5×300 @ Easy, 20s rest\nCD: 200 easy + 4×50 build'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Continuous Tempo',65,'10km total:\n2km WU easy\n5km @ Tempo (~5:05-5:20/km) CONTINUOUS\n3km CD easy\nRPE: 7/10 during tempo. Rhythm and control.')],
+  [w('bike','Moderate + Tempo',75,'75min MTB.\nInclude 2×15min @ Tempo, 5min easy between.\nRPE during tempo: 7/10.'),
+   w('strength','Strength A',35,'Full lower body (3 sets).'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Moderate Repeats',55,'2800m total\nWU: 200 easy\nMS: 4×500 @ Easy, 15s rest\nCD: 200 easy + drills'),
+   w('run','Easy Run',38,'6km very easy. RPE: 3/10.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',150,'2hr 30min MTB.\nSteady effort.\n\n🍽 GUT TRAINING: 40-50g carbs/hr.\nMix + half gel at 1hr and 2hr.'),
+   w('run','Brick Run',15,'15min easy off the bike.\nTry to settle into a rhythm by min 8.')],
+  [w('run','Long Run',112,'18km easy (~6:15-6:30/km).\nAll easy pace.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets).')]
+]},
+{n:12, phase:'BASE', theme:'Base 5 — Volume Push', recovery:false, days:[
+  [w('swim','CSS Threshold',60,'3000m total\nWU: 300 easy + 4×50 drills\nPre: 4×100 descend\nMS: 10×100 @ CSS (~2:10/100m), 10-15s rest\nCD: 200 easy\nCSS work is building your swim speed.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Tempo Intervals',70,'11km total:\n2km WU easy\n5×1km @ Tempo, 400m jog recovery\n2km CD easy\nRPE: 7/10.')],
+  [w('bike','Tempo Ride',90,'90min MTB.\nInclude 3×15min @ Tempo effort, 5min easy between.\nGood sustained effort.'),
+   w('strength','Strength A',35,'Full lower body (3 sets).'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Continuous Distance',60,'3000m total\nWU: 200 easy\nMS: 2500m continuous @ Easy\nCD: 200 easy + drills\n\n🏊 MILESTONE: Longest continuous swim in training!'),
+   w('run','Easy Run',38,'6km very easy. RPE: 3/10.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',180,'3hr MTB ride.\nSteady effort with some hills.\n\n🍽 GUT TRAINING: 40-50g carbs/hr.\nDrink mix + gels. Note stomach response.\n\nThis is your first 3hr ride in this plan!'),
+   w('run','Brick Run',15,'15min easy off the bike.')],
+  [w('run','Long Run + Nutrition 🔑',125,'20km easy.\nStart practicing nutrition:\nGel at 60min mark.\n\n🍽 Note how stomach feels with gel while running.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets).')]
+]},
+{n:13, phase:'BASE', theme:'Base 6 — Peak Base Week', recovery:false, days:[
+  [w('swim','Pyramid Swim',60,'3000m total\nWU: 300 easy + 4×50 drills\nMS: 300-500-700-500-300 @ Easy/Steady, 20s rest\nCD: 200 easy'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Long Tempo Intervals',78,'12km total:\n2km WU easy\n3×2km @ Tempo (~5:05-5:20/km), 500m jog recovery\n2km CD easy\nLonger tempo reps = building sustained speed.')],
+  [w('bike','Tempo Ride',90,'90min MTB.\n3×15min @ Tempo, 5min easy between.\nPush the sustained effort.'),
+   w('strength','Strength A',35,'Full lower body (3 sets).'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Moderate Repeats',60,'3000m total\nWU: 200 easy\nMS: 5×500 @ Easy/Steady, 15s rest\nCD: 200 easy'),
+   w('run','Easy Run',42,'7km very easy.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',195,'3hr 15min MTB ride.\nSteady effort.\n\n🍽 GUT TRAINING: 50-60g carbs/hr.\nPractice eating on the bike: drink mix + gel every 30min.'),
+   w('run','Brick Run',15,'15min easy off the bike.')],
+  [w('run','Long Run + MP Finish 🔑',140,'22km.\nFirst 19km easy.\nLast 3km @ Marathon Pace (~5:30/km).\n\n🍽 Nutrition practice: gel at 45min and 1:30.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets).')]
+]},
+{n:14, phase:'BASE', theme:'Recovery Week 🔄', recovery:true, days:[
+  [w('swim','Easy Swim',45,'2000m easy technique + drills.\nAll relaxed.'),
+   w('mobility','Mobility',15,'Full mobility routine.')],
+  [w('run','Easy + Strides',50,'8km easy + 6×100m strides.')],
+  [w('bike','Easy Spin',60,'60min easy spin.\nRPE: 3/10.'),
+   w('strength','Strength A (Light)',20,'Light. Bodyweight, 2 sets.')],
+  [w('swim','Easy Endurance',40,'2000m easy continuous.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Easy Ride',90,'1hr 30min easy ride.\nRPE: 3-4/10. No pushing.')],
+  [w('run','Easy Run',75,'12km easy.\nShould feel refreshed after rest.'),
+   w('strength','Strength B (Light)',20,'Light. 2 sets.')]
+]},
+{n:15, phase:'BASE', theme:'Base 7 — Final Base Week', recovery:false, days:[
+  [w('swim','CSS Threshold',65,'3200m total\nWU: 300 easy + 4×50 drills\nPre: 4×100 descend\nMS: 10×100 @ CSS (~2:08-2:10/100m), 10s rest\n4×100 easy pull\nCD: 200 easy'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Cruise Intervals',75,'12km total:\n2km WU\n4×1.5km @ Tempo, 500m jog recovery\n2km CD\nRPE: 7/10.')],
+  [w('bike','Tempo Ride',90,'90min MTB.\n2×20min @ Tempo effort, 5min easy between.\nLonger sustained efforts now.'),
+   w('strength','Strength A',35,'Full lower body (3 sets).'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Continuous Distance',65,'3200m total\nWU: 200 easy\nMS: 2500m continuous @ Easy\nCD: 200 easy + drills'),
+   w('run','Easy Run',42,'7km very easy.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',210,'3hr 30min MTB.\nSteady effort with hills.\n\n🍽 GUT TRAINING: 50-60g carbs/hr.\nYou should be getting comfortable eating on the bike now.'),
+   w('run','Brick Run',20,'20min easy off the bike.\nBuilding the brick run duration.')],
+  [w('run','Long Run + MP Finish 🔑',140,'22km.\nFirst 18km easy.\nLast 4km @ Marathon Pace.\n\n🍽 Full nutrition practice: gel every 45min.'),
+   w('strength','Strength B',30,'Upper body calisthenics (3 sets).')]
+]},
+
+// ═══════════════════════════════════════════════════════════════
+// PHASE 3: BUILD (Weeks 16-25)
+// ═══════════════════════════════════════════════════════════════
+{n:16, phase:'BUILD', theme:'Build 1 — Race-Specific Intro', recovery:false, days:[
+  [w('swim','CSS Intervals',60,'3000m total\nWU: 300 easy + 4×50 drills\nMS: 10×100 @ CSS (~2:08/100m), 10s rest\n4×50 fast, 20s rest\nCD: 200 easy\nSharp, controlled efforts.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','VO2max Intervals',75,'12km total:\n2km WU + 4×100m strides\n5×1km @ I pace (~4:30-4:50/km), 500m jog recovery\n2km CD\nRPE: 9/10 during intervals.\nThese are HARD. Full recovery between.')],
+  [w('bike','Sweet Spot Ride',90,'90min MTB.\n3×15min @ Sweet Spot (hard tempo — RPE 7-8/10).\n5min easy between.\nSweet spot = just below threshold.'),
+   w('strength','Strength A (Build)',25,'Reduced: 2 sets each. Drop plyometrics.\nPistol squats 2×8/leg\nSL RDL 2×10/leg\nCalves 2×15\nCopenhagen 2×15s/side\nPlank 2×45s'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Continuous Endurance',55,'3000m total\nWU: 200 easy\nMS: 2500m continuous @ Easy\nCD: 200 easy + drills\nBuilding toward 3800m race distance.'),
+   w('run','Easy Run',42,'7km very easy. RPE: 3/10.')],
+  [w('rest','Rest / Easy Spin',0,'Rest day. Optional: 30min very easy spin if feeling good.')],
+  [w('bike','Long Ride (KEY) 🔑',210,'3hr 30min.\nFirst 2hr steady.\nLast 1hr 30min at Ironman race effort (RPE 5-6/10).\n\n🍽 GUT TRAINING: 60-70g carbs/hr.\nDrink mix + gel every 25-30min + salt cap every 30min.\nThis is race-nutrition practice.'),
+   w('run','Brick Run',20,'20min easy off the bike.\nJust jog. Find your legs.')],
+  [w('run','Long Progressive Run 🔑',140,'22km total.\nFirst 16km Easy.\nLast 6km progressive: 3km Steady → 3km MP.\n\n🍽 Gel at 45min and 1:30.'),
+   w('strength','Strength B (Build)',20,'Reduced: 2 sets.\nMuscle-ups 2×5, Dips 2×10\nRows 2×12, Push-ups 2×15\nFace pulls 2×15')]
+]},
+{n:17, phase:'BUILD', theme:'Build 2 — Finding Race Effort', recovery:false, days:[
+  [w('swim','Threshold 200s',60,'3000m total\nWU: 300 easy + 4×50 drills\nMS: 5×200 @ CSS (~2:08/100m), 20s rest\n4×100 easy pull\nCD: 200 easy\nLonger threshold reps = building speed endurance.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Long Tempo',75,'12km total:\n2km WU\n3×2km @ Tempo (~5:05-5:20/km), 600m jog recovery\n2km CD')],
+  [w('bike','Sweet Spot Ride',90,'90min MTB.\n3×15min @ Sweet Spot, 5min easy between.'),
+   w('strength','Strength A (Build)',25,'2 sets each. No plyos.'),
+   w('mobility','Mobility',15,'Post-strength mobility.')],
+  [w('swim','Race-Pace Repeats',55,'3000m total\nWU: 200 easy\nMS: 4×500 @ Race pace (slightly below CSS), 20s rest\nCD: 200 easy + drills\nPace: ~2:10-2:15/100m. Controlled, not hard.'),
+   w('run','Easy Run',42,'7km very easy.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',225,'3hr 45min.\nFirst 2hr steady.\nLast 1hr 45min at IM effort.\n\n🍽 60-70g carbs/hr. Full nutrition practice.'),
+   w('run','Brick Run',25,'25min easy off the bike.\nLast 5min try IM run effort (~6:00-6:30/km).')],
+  [w('run','Long Easy Run',150,'24km easy.\nAll easy pace today. Be patient.\nFuel every 30-45min.'),
+   w('strength','Strength B (Build)',20,'2 sets upper body calisthenics.')]
+]},
+{n:18, phase:'BUILD', theme:'Build 3 — Stepping Up', recovery:false, days:[
+  [w('swim','VO2max Touch',65,'3200m total\nWU: 300 easy + 4×50 drills\nMS: 8×100 @ CSS-5s/100m (~2:03/100m), 25s rest\n4×50 FAST, 30s rest\nCD: 300 easy\nThese are hard. Full effort on the 50s.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','VO2max Intervals',80,'13km total:\n2km WU + strides\n6×1km @ I pace (~4:30-4:50/km), 400m jog recovery\n2km CD\nThis is your hardest run session yet. Respect the rest.')],
+  [w('bike','Sweet Spot Extended',90,'90min MTB.\n3×20min @ Sweet Spot, 5min easy between.\nLonger intervals = more sustained power.'),
+   w('strength','Strength A (Build)',25,'2 sets.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Pyramid',65,'3200m total\nWU: 200 easy\nMS: 400-800-1000-800-400 @ Steady, 20s rest\nCD: 200 easy'),
+   w('run','Easy Run',42,'7km very easy.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Long Ride (KEY) 🔑',240,'4hr ride.\nFirst 2hr 30min steady.\nLast 1hr 30min at IM effort.\n\n🍽 GUT TRAINING: 70-80g carbs/hr.\nDrink mix + gel every 25min + salt cap every 30min.\nYou\'re now at real race nutrition levels.'),
+   w('brick','Brick Run (KEY) 🔑',30,'30min: 20min Easy + 10min @ IM run effort.\nFirst time adding race effort to the brick.')],
+  [w('run','Long Run + MP 🔑',165,'26km total.\nFirst 21km Easy.\nLast 5km @ Marathon Pace (~5:25-5:35/km).\n\n🍽 Full nutrition: gel at 45min, 1:30, 2:15.'),
+   w('strength','Strength B (Build)',20,'2 sets upper body.')]
+]},
+{n:19, phase:'BUILD', theme:'Recovery Week 🔄', recovery:true, days:[
+  [w('swim','Easy Swim',45,'2000m easy technique + drills.'),
+   w('mobility','Mobility',15,'Full mobility routine.')],
+  [w('run','Easy + Strides',50,'8km easy + 6×100m strides.')],
+  [w('bike','Easy Spin',60,'60min easy spin. RPE: 3/10.'),
+   w('strength','Strength A (Light)',15,'2 sets, bodyweight, light.')],
+  [w('swim','Easy Endurance',40,'2000m easy continuous.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Easy Ride',120,'2hr easy ride. RPE: 3-4. No pushing.')],
+  [w('run','Easy Run',88,'14km easy. Relaxed.'),
+   w('strength','Strength B (Light)',15,'Light. 2 sets.')]
+]},
+{n:20, phase:'BUILD', theme:'Build 4 — Back to Work', recovery:false, days:[
+  [w('swim','CSS Intervals',65,'3200m total\nWU: 300 easy + 4×50 drills\nMS: 12×100 @ CSS (~2:06-2:08/100m), 10s rest\nCD: 200 easy + 4×50 easy pull'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Long Tempo',80,'13km total:\n2km WU\n3×2.5km @ Tempo, 500m jog recovery\n2km CD\nLonger sustained efforts.')],
+  [w('bike','Sweet Spot',90,'90min MTB.\n2×25min @ Sweet Spot, 5min easy between.'),
+   w('strength','Strength A (Build)',25,'2 sets.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Continuous Distance',65,'3200m total\nWU: 200 easy\nMS: 2500m continuous @ Easy\nCD: 200 easy + drills'),
+   w('run','Easy Run',42,'7km very easy.')],
+  [w('rest','Rest / Easy Spin',0,'Rest or 30min very easy spin.')],
+  [w('bike','Long Ride (KEY) 🔑',240,'4hr ride.\nLast 2hr at IM race effort.\n\n🍽 70-80g carbs/hr.\nFull race nutrition rehearsal.'),
+   w('brick','Brick Run (KEY)',30,'30min: 15min Easy + 15min @ IM effort (~6:00-6:30/km).\nIM effort should feel sustainable.')],
+  [w('run','Long Progressive Run 🔑',165,'26km total.\nFirst 20km Easy.\nLast 6km progressive: 3km Steady → 3km MP.\n\n🍽 Full nutrition practice.'),
+   w('strength','Strength B (Build)',20,'2 sets upper body.')]
+]},
+{n:21, phase:'BUILD', theme:'Build 5 — Volume Ramp', recovery:false, days:[
+  [w('swim','Threshold 200s',70,'3500m total\nWU: 300 easy + 4×50 drills\nMS: 7×200 @ CSS (~2:06/100m), 20s rest\n4×100 easy pull\nCD: 200 easy'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Tempo Endurance',88,'14km total:\n2km WU\n4×2km @ Tempo, 500m jog recovery\n2km CD\nBig tempo volume today. Stay disciplined.')],
+  [w('bike','Threshold Ride',120,'2hr MTB.\nInclude 30min @ Threshold effort.\nRPE: 8/10 during threshold.\nThis is your hardest midweek bike yet.'),
+   w('strength','Strength A (Build)',25,'2 sets.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Race-Pace Repeats',55,'3000m total\nWU: 200 easy\nMS: 5×500 @ Race Pace, 20s rest\nCD: 200 easy'),
+   w('run','Easy Run',48,'8km very easy.')],
+  [w('rest','Rest',0,'Full rest. Tomorrow is a BIG day.')],
+  [w('bike','Long Ride (KEY) 🔑',270,'4hr 30min.\nFirst 3hr steady.\nLast 1hr 30min at IM effort.\n\n🍽 GUT TRAINING: 80g carbs/hr.\nThis should now feel practiced and familiar.\nSalt cap every 30min (700-800mg/hr total).'),
+   w('brick','Brick Run (KEY)',35,'35min: 20min Easy + 15min @ IM effort.')],
+  [w('run','Long Run 🔑',175,'28km easy.\nAll easy today — this is a volume push.\nFuel every 30-45min.\nStay patient.'),
+   w('strength','Strength B (Build)',20,'2 sets upper body.')]
+]},
+{n:22, phase:'BUILD', theme:'Build 6 — Peak Simulation', recovery:false, days:[
+  [w('swim','VO2max Touch',70,'3500m total\nWU: 300 easy + 4×50 drills\nMS: 8×100 @ CSS-5s, 25s rest\n4×50 FAST, 30s rest\n4×100 easy pull\nCD: 200 easy'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Progression Run',88,'14km progression:\n4km Easy → 4km Steady → 4km Tempo → 2km Threshold\nTeaches pace discipline and finishing strong.\nRPE ramps from 4 → 8/10.')],
+  [w('bike','Threshold Ride',120,'2hr MTB.\n2×20min @ Threshold, 5min easy between.\nRPE: 8/10.'),
+   w('strength','Strength A (Build)',25,'2 sets.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Continuous Race Distance',60,'3000m total\nWU: 200 easy\nMS: 2800m continuous @ Easy/Steady\n🏊 Approaching race distance!\nCD: 200 easy'),
+   w('run','Easy Run',48,'8km very easy.')],
+  [w('rest','Rest',0,'Full rest. HUGE weekend ahead.')],
+  [w('bike','Long Ride (KEY) 🔑',300,'5hr ride!! 🚴\nFirst 3hr steady.\nLast 2hr at IM effort.\n\n🍽 GUT TRAINING: 80-90g carbs/hr.\nDrink mix + gel every 20-25min + salt caps.\nThis is full race nutrition.\nPractice everything exactly as race day.'),
+   w('brick','Brick Run (KEY) 🔑',40,'40min: 20min Easy + 20min @ IM effort.\nThis is a serious race simulation.\nLegs will be tired from 5hr ride — that\'s the point.')],
+  [w('run','Long Run + IM Effort 🔑',190,'30km.\nFirst 25km Easy.\nLast 5km @ IM run effort (~6:00-6:30/km).\n\n🍽 Full nutrition: gel every 30-45min.\nSalt cap at 1hr and 2hr.\n\n🏃 MILESTONE: First 30km in this plan!'),
+   w('strength','Strength B (Build)',20,'2 sets upper body.')]
+]},
+{n:23, phase:'BUILD', theme:'Recovery Week 🔄', recovery:true, days:[
+  [w('swim','Easy Swim',45,'2000m easy technique + drills.'),
+   w('mobility','Mobility',15,'Full mobility routine.')],
+  [w('run','Easy + Strides',50,'8km easy + 6×100m strides.')],
+  [w('bike','Easy Spin',60,'60min easy. RPE: 3/10.'),
+   w('strength','Strength A (Light)',15,'2 sets, bodyweight, light.')],
+  [w('swim','Easy Endurance',40,'2000m easy continuous.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Easy Ride',120,'2hr easy. RPE: 3-4.')],
+  [w('run','Easy Run',88,'14km easy.'),
+   w('strength','Strength B (Light)',15,'Light. 2 sets.')]
+]},
+{n:24, phase:'BUILD', theme:'Build 7 — Race Rehearsal', recovery:false, days:[
+  [w('swim','CSS Intervals',70,'3500m total\nWU: 300 easy + 4×50 drills\nMS: 15×100 @ CSS (~2:04-2:06/100m), 10s rest\nCD: 200 easy\n15 reps — big swim threshold session.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Long Tempo',88,'14km total:\n2km WU + CD\nMS: 3×3km @ Tempo, 500m jog recovery\nLongest tempo reps of the plan.')],
+  [w('bike','Threshold Ride',120,'2hr MTB.\n3×15min @ Threshold, 5min easy between.\nPower work.'),
+   w('strength','Strength A (Build)',25,'2 sets.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Race-Pace Repeats',70,'3500m total\nWU: 200 easy\nMS: 5×500 @ Race Pace, 20s rest\nCD: 200 easy + drills\nDial in your race-day swim pacing.'),
+   w('run','Easy Run',48,'8km very easy.')],
+  [w('rest','Rest',0,'Full rest. KEY weekend ahead.')],
+  [w('bike','Long Ride (KEY) 🔑',300,'5hr ride.\nLast 2hr 30min at IM effort.\n\n🍽 80-90g carbs/hr.\nExact race products. Exact race timing.\nEverything should feel automatic by now.'),
+   w('brick','Brick Run (KEY) 🔑',45,'45min: 15min Easy + 30min @ IM effort.\nKey session. You\'re running race pace on tired legs.\nThis is what the Ironman run will feel like.')],
+  [w('run','Long Run + Mental Toughness 🔑',190,'30km total.\nFirst 22km Easy.\nLast 8km @ IM run effort (~6:00-6:30/km).\n\n🍽 Full race nutrition.\n\n🧠 MENTAL: The last 8km are a mental toughness session.\nPractice staying present, positive self-talk, managing discomfort.'),
+   w('strength','Strength B (Build)',20,'2 sets upper body.')]
+]},
+{n:25, phase:'BUILD', theme:'Build 8 — PEAK WEEK ⭐', recovery:false, days:[
+  [w('swim','Threshold 200s',70,'3500m total\nWU: 300 easy + 4×50 drills\nMS: 7×200 @ CSS (~2:04/100m), 20s rest\nCD: 200 easy + 4×50 easy\nLast big swim threshold session.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','VO2max Intervals',75,'12km total:\n2km WU + strides\n5×1km @ I pace (~4:25-4:45/km), 500m jog\n2km CD\nSharp and fast. Last hard run intervals.')],
+  [w('bike','Threshold Ride',90,'90min MTB.\n2×20min @ Threshold, 5min easy between.\nLast hard midweek bike.'),
+   w('strength','Strength A (Build)',25,'2 sets.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Continuous Race Build',70,'3500m total\nWU: 200 easy\nMS: 3000m continuous @ Easy/Steady\nCD: 200 easy + drills\n\n🏊 Approaching full Ironman swim distance!'),
+   w('run','Easy Run',42,'7km very easy.')],
+  [w('rest','Rest',0,'Full rest. The BIGGEST weekend of the plan is coming.')],
+  [w('bike','PEAK Long Ride ⭐🔑',330,'5hr 30min — LONGEST RIDE OF THE PLAN!\n\nFirst 3hr 30min steady.\nLast 2hr at IM effort.\n\n🍽 FULL RACE REHEARSAL:\n80-90g carbs/hr, 700-1000mg sodium/hr.\nDrink, eat, repeat. No experiments.\nThis is your dress rehearsal.\n\nPACING: If you have a road bike, use it today.\nOtherwise MTB is fine — you\'re building fitness.'),
+   w('brick','PEAK Brick Run ⭐🔑',50,'50min: 15min Easy + 35min @ IM run effort.\n\nLONGEST BRICK OF THE PLAN.\nYour legs will be destroyed from 5.5hr on the bike.\nThat\'s exactly what race day feels like.\nStay patient. Find the rhythm. You\'ve got this.')],
+  [w('run','PEAK Long Run ⭐🔑',205,'32km — LONGEST RUN OF THE PLAN!\n\nFirst 22km Easy.\nLast 10km @ IM run effort (~6:00-6:30/km).\n\n🍽 Full race nutrition: gel every 30-45min, salt caps.\nDo NOT exceed 3.5hr total. If pace slows, shorten distance.\n\n🧠 This is as hard as training gets.\nAfter this weekend, it gets easier. Trust the process.'),
+   w('strength','Strength B (Build)',20,'2 sets. Last full strength session before taper.')]
+]},
+
+// ═══════════════════════════════════════════════════════════════
+// PHASE 4: PEAK (Weeks 26-27)
+// ═══════════════════════════════════════════════════════════════
+{n:26, phase:'PEAK', theme:'Peak 1 — Maintain & Sharpen', recovery:false, days:[
+  [w('swim','CSS Sharpener',55,'3000m total\nWU: 300 easy + 4×50 drills\nMS: 10×100 @ CSS (~2:04/100m), 10s rest\n4×50 fast\nCD: 200 easy\nSharp and controlled, not exhausting.'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Tempo Sharpener',70,'12km total:\n2km WU\n4×1.5km @ Tempo, 500m jog recovery\n2km CD\nCrisp. Controlled. Don\'t overdo it.')],
+  [w('bike','IM Effort Ride',90,'90min MTB.\n2×20min @ IM effort.\nPractice race pacing, not max effort.\nRPE: 5-6/10 during IM effort.'),
+   w('strength','Strength A (Peak)',20,'Light: 2 sets bodyweight only.\nNo heavy loads. No soreness.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Open Water Rehearsal 🌊',60,'3500m open water (or pool if no OW access).\n\nIf open water:\n• Wetsuit on\n• Practice race start — hard 200m, settle\n• Sighting every 8 strokes\n• Practice drafting if with others\n• Steady sustained effort\n\nIf pool: 3500m @ race pace, continuous.')],
+  [w('rest','Complete Rest',0,'Full rest. Sleep well.')],
+  [w('bike','Long Ride + Brick',270,'4hr ride.\nLast 90min at IM effort.\nFull race nutrition.\n\nThis is your last long ride.'),
+   w('brick','Brick Run',30,'30min @ IM effort.\nLast proper brick. Savor it.\nYou WILL be ready for this race.')],
+  [w('run','Long Run (Last Long)',135,'24km total.\n16km Easy + 8km @ IM run effort.\n\nLast quality long run of the plan.\nFull nutrition practice.\nAfter this, it\'s all taper.')]
+]},
+{n:27, phase:'PEAK', theme:'Peak 2 — Start Sharpening', recovery:false, days:[
+  [w('swim','Threshold Swim',50,'2800m total\nWU: 300 easy + drills\nMS: 5×200 @ CSS, 20s rest\n4×100 descend (easy→fast)\nCD: 200 easy'),
+   w('mobility','Mobility',15,'Mobility routine.')],
+  [w('run','Tempo Touch',55,'10km total:\n2km WU\n3×1km @ Tempo, 500m jog\n3km CD\nCrisp but not exhausting. Leave something in the tank.')],
+  [w('bike','Easy Ride + Openers',90,'90min easy.\n3×10min @ IM effort (just touch the pace).\nMostly easy riding.'),
+   w('mobility','Mobility',15,'Mobility.')],
+  [w('swim','Easy Endurance',45,'2500m easy.\nTechnique focus. Relax in the water.\nSwimming should feel effortless.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Moderate Ride + Brick',210,'3hr easy ride.\n45min @ IM effort in the middle.\nNutrition practice.'),
+   w('run','Brick Run',20,'20min @ IM effort.\nShort and sweet.')],
+  [w('run','Easy Long Run',90,'18km easy.\nComfortable. No pushing.\nEnjoy this run.')]
+]},
+
+// ═══════════════════════════════════════════════════════════════
+// PHASE 5: TAPER & RACE (Weeks 28-30)
+// ═══════════════════════════════════════════════════════════════
+{n:28, phase:'TAPER', theme:'Taper 1 — Volume Down', recovery:false, days:[
+  [w('swim','CSS Maintenance',45,'2000m total\nWU: 300 easy + drills\nMS: 6×100 @ CSS, 15s rest\nCD: 200 easy\nJust enough to stay sharp.')],
+  [w('run','Easy + Openers',45,'8km: Easy with 4×200m @ Tempo effort.\nStay sharp without any fatigue.')],
+  [w('bike','Easy + IM Touch',75,'60min easy.\n3×5min @ IM effort.\nJust touch the pace.\nDon\'t push.'),
+   w('strength','Strength Maintenance',15,'1 set each exercise. Very light.\nLast strength session.')],
+  [w('swim','Easy Technique',40,'1500m easy technique.\nDrills. Feel the water. Relax.')],
+  [w('rest','Rest',0,'Full rest.')],
+  [w('bike','Short Long Ride + Brick',150,'2hr ride easy.\n20min @ IM effort.\nFull race nutrition (practice one last time).'),
+   w('run','Brick Run',15,'15min @ IM pace.\nShort. Practiced. Confident.')],
+  [w('run','Easy Run',65,'10km easy.\nFlat route. Enjoy it.\nYour body is getting fresher every day.')]
+]},
+{n:29, phase:'TAPER', theme:'Taper 2 — Fresh & Sharp', recovery:false, days:[
+  [w('swim','Race Pace Touch',40,'1500m total\nWU: 200 easy\nDrills: 4×50\nMS: 4×100 @ CSS\nCD: 200 easy\nSmooth and confident.')],
+  [w('run','Easy + Strides',35,'6km easy + 3×100m strides.\nLegs should feel springy.')],
+  [w('bike','Easy + Openers',60,'60min easy.\n2×5min @ IM effort.\nJust a reminder of race pace.')],
+  [w('swim','Easy Swim',35,'1500m easy.\nTechnique. Relaxation.\nVisualize the race swim.')],
+  [w('rest','Gear Prep',0,'Full rest.\n\n📋 PREP CHECKLIST:\n☐ Bike tuned, tires checked\n☐ Race nutrition packed\n☐ Wetsuit, goggles (+ spare)\n☐ Transition bags organized\n☐ Race day clothing selected\n☐ Checklist printed')],
+  [w('bike','Easy Spin + Short Jog',45,'30min easy spin + 10min easy jog.\nOpeners: 2×30s fast (not sprint).\nJust activate the legs.'),
+   w('run','Short Easy Jog',10,'Included with bike session above.\nShort, sharp, done.')],
+  [w('rest','Full Rest',0,'Full rest.\nHydrate all day.\nEat well — extra carbs but don\'t overdo it.\nVisualize the race. You are ready.')]
+]},
+{n:30, phase:'RACE WEEK', theme:'RACE WEEK — YOU ARE READY 🏆', recovery:false, days:[
+  [w('swim','Race Preview Swim',30,'1200m total\nWU: 200 easy\nDrills: 4×50\nMS: 4×100 @ Race Pace\nCD: 200 easy\nSmooth. Confident. Ready.')],
+  [w('run','Final Strides',20,'3km easy + 4×100m strides.\nShort and snappy.\nLast run session before the race.')],
+  [w('bike','Easy Spin + IM Touch',30,'30min easy. 2×3min @ IM effort.\nLast time on the bike before race day.')],
+  [w('swim','Last Swim',20,'800m easy.\nJust feel the water.\nMaybe open water if accessible.\nRelax. You are ready.')],
+  [w('rest','COMPLETE REST 🛏️',0,'COMPLETE REST.\n\n📋 TODAY:\n☐ Lay out ALL gear\n☐ Prep race nutrition\n☐ Review race plan\n☐ Bike to transition area (if applicable)\n☐ Check-in / Athlete briefing\n☐ Sleep early\n☐ Set MULTIPLE alarms')],
+  [w('run','Race Eve Shakeout',20,'10min easy jog + 10min easy spin\nOR 15min easy swim.\n\nVery light. Calm the nerves.\nYou\'ve done the work. Trust it.')],
+  [w('race','🏊🚴🏃 IRONMAN RACE DAY 🏆',720,'IRONMAN — NOVEMBER 1, 2026\nYOU ARE AN IRONMAN.\n\n═══════ SWIM 3.8km (75-85 min) ═══════\n• First 400m: calm, find space, don\'t sprint\n• 400-3400m: steady rhythm, 2-beat kick, sight every 8 strokes\n• Last 400m: pick up slightly, prepare for T1\n• MINIMAL kicking — save your legs!\n\n═══════ T1 (5 min) ═══════\nWetsuit off → helmet → shoes → go\nDon\'t rush. Breathe.\n\n═══════ BIKE 180km (5:45-6:30) ═══════\n• km 0-30: EASY. Below target. Let body warm up.\n• km 30-120: IM effort (RPE 5-6). Steady. Eat every 20-30min.\n• km 120-160: How do you feel? Maintain or back off.\n• km 160-180: If strong, gentle push. Last gel 30min before end.\n\nBIKE NUTRITION:\n80-90g carbs/hr | 700-1000mg sodium/hr | 600-800ml fluid/hr\n⏰ Set 20-min timer to eat/drink!\n\n═══════ T2 (5 min) ═══════\nRack bike → shoes → grab gels & salt → go\nPort-a-potty if needed (better now than on run)\n\n═══════ RUN 42.2km (4:15-4:45) ═══════\n• km 0-5: Accept it\'s terrible. Walk aid stations. 6:30-7:00/km.\n• km 5-15: Find rhythm. 6:00-6:30/km.\n• km 15-30: Steady. Eat at every station. Manage energy.\n• km 30-38: Hold or adjust. Walk/run is FINE.\n• km 38-42: EMPTY THE TANK. You\'re almost an Ironman.\n\nWalking through aid stations is SMART.\n\n═══════ EMERGENCY ═══════\nGI distress → slow down, water only, small bites\nCramping → salt + water + slow down\nBonking → walk, eat ANYTHING, wait 15min\nDizziness → STOP. Sit. Get medical help.\n\n═══════ TARGET SPLITS ═══════\nSwim:  75-85 min\nT1:    5 min\nBike:  5:45-6:30\nT2:    5 min\nRun:   4:15-4:45\nTOTAL: ~11:00-12:30\n\nYOU HAVE DONE THE WORK.\nTRUST YOUR TRAINING.\nENJOY EVERY MOMENT.\nYOU ARE AN IRONMAN. 🏆')]
+]}
+];
+
+// ── State ──
+let completed = JSON.parse(localStorage.getItem('im-plan-completed') || '{}');
+let activePhase = 'all';
+let activeSport = 'all';
+let activeStatus = 'all';
+
+function saveCompleted() { localStorage.setItem('im-plan-completed', JSON.stringify(completed)); }
+function workoutKey(weekN, dayIdx, wIdx) { return `${weekN}-${dayIdx}-${wIdx}`; }
+function isCompleted(weekN, dayIdx, wIdx) { return !!completed[workoutKey(weekN, dayIdx, wIdx)]; }
+function toggleComplete(weekN, dayIdx, wIdx) {
+  const k = workoutKey(weekN, dayIdx, wIdx);
+  if (completed[k]) delete completed[k]; else completed[k] = Date.now();
+  saveCompleted(); render();
+}
+
+// ── Date Helpers ──
+function getWeekMonday(weekNum) {
+  const d = new Date(PLAN_START);
+  d.setDate(d.getDate() + (weekNum - 1) * 7);
+  return d;
+}
+function getDayDate(weekNum, dayIdx) {
+  const d = getWeekMonday(weekNum);
+  d.setDate(d.getDate() + dayIdx);
+  return d;
+}
+function formatDate(d) {
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+function getCurrentWeekNum() {
+  const now = new Date();
+  const diffMs = now - PLAN_START;
+  const diffWeeks = Math.floor(diffMs / (7 * 86400000));
+  return Math.max(1, Math.min(30, diffWeeks + 1));
+}
+function getDaysUntilRace() {
+  const now = new Date();
+  return Math.max(0, Math.ceil((RACE_DATE - now) / 86400000));
+}
+
+// ── Stats ──
+function computeStats() {
+  let totalWorkouts = 0, completedCount = 0, totalMinutes = 0;
+  weeks.forEach(wk => {
+    wk.days.forEach((day, di) => {
+      day.forEach((wo, wi) => {
+        if (wo.sport !== 'rest' || wo.dur > 0) {
+          totalWorkouts++;
+          totalMinutes += wo.dur;
+          if (isCompleted(wk.n, di, wi)) completedCount++;
+        }
+      });
+    });
+  });
+  return { totalWorkouts, completedCount, totalMinutes, pct: totalWorkouts ? Math.round(completedCount / totalWorkouts * 100) : 0 };
+}
+
+function weekHours(wk) {
+  let mins = 0;
+  wk.days.forEach(day => day.forEach(wo => mins += wo.dur));
+  return (mins / 60).toFixed(1);
+}
+
+function weekCompletionPct(wk) {
+  let total = 0, done = 0;
+  wk.days.forEach((day, di) => {
+    day.forEach((wo, wi) => {
+      if (wo.sport !== 'rest' || wo.dur > 0) {
+        total++;
+        if (isCompleted(wk.n, di, wi)) done++;
+      }
+    });
+  });
+  return total ? Math.round(done / total * 100) : 0;
+}
+
+function formatDuration(mins) {
+  if (mins === 0) return '—';
+  if (mins < 60) return `${mins}m`;
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
+}
+
+// ── Filter Logic ──
+function dayMatchesSport(day, sport) {
+  if (sport === 'all') return true;
+  return day.some(wo => wo.sport === sport);
+}
+function dayMatchesStatus(day, status, weekN, dayIdx) {
+  if (status === 'all') return true;
+  const hasCompletedWo = day.some((wo, wi) => isCompleted(weekN, dayIdx, wi));
+  const allCompleted = day.every((wo, wi) => wo.sport === 'rest' && wo.dur === 0 || isCompleted(weekN, dayIdx, wi));
+  if (status === 'completed') return allCompleted && day.some(wo => wo.sport !== 'rest' || wo.dur > 0);
+  if (status === 'pending') return !allCompleted;
+  return true;
+}
+function weekVisible(wk) {
+  if (activePhase !== 'all' && wk.phase !== activePhase) return false;
+  return wk.days.some((day, di) => dayMatchesSport(day, activeSport) && dayMatchesStatus(day, activeStatus, wk.n, di));
+}
+
+// ── Render ──
+function render() {
+  const stats = computeStats();
+  const currentWeek = getCurrentWeekNum();
+
+  // Stats bar
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-card"><div class="stat-value">${stats.pct}%</div><div class="stat-label">Complete</div></div>
+    <div class="stat-card"><div class="stat-value">30</div><div class="stat-label">Weeks</div></div>
+    <div class="stat-card"><div class="stat-value">${Math.round(stats.totalMinutes/60)}</div><div class="stat-label">Total Hours</div></div>
+    <div class="stat-card"><div class="stat-value">${stats.totalWorkouts}</div><div class="stat-label">Workouts</div></div>
+    <div class="stat-card"><div class="stat-value">${getDaysUntilRace()}</div><div class="stat-label">Days Left</div></div>
+  `;
+  document.getElementById('progressFill').style.width = stats.pct + '%';
+
+  // Schedule modified indicator
+  const badge = document.getElementById('scheduleModBadge');
+  if (localStorage.getItem('im-plan-schedule')) {
+    badge.innerHTML = '<span class="schedule-modified-badge" onclick="resetSchedule()" title="Click to reset to original schedule">✏️ Schedule modified · Reset</span>';
+  } else {
+    badge.innerHTML = '';
+  }
+
+  // Phase nav
+  const phases = ['all', ...new Set(weeks.map(w => w.phase))];
+  document.getElementById('phaseNav').innerHTML = phases.map(p =>
+    `<button class="phase-pill ${activePhase===p?'active':''}" onclick="setPhase('${p}')" ${p!=='all'?`style="border-color:${PHASE_COLORS[p]}40"`:''}>${p==='all'?'All Phases':p}</button>`
+  ).join('');
+
+  // Sport filters
+  const sports = ['all','swim','bike','run','brick','strength','race','rest'];
+  document.getElementById('sportFilters').innerHTML = sports.map(s => {
+    let label = s === 'all' ? 'All' : s.charAt(0).toUpperCase() + s.slice(1);
+    let sportHours = 0;
+    if (s !== 'all') weeks.forEach(wk => wk.days.forEach(day => day.forEach(wo => { if(wo.sport===s) sportHours += wo.dur; })));
+    let extra = s !== 'all' ? ` <span style="opacity:0.6">${(sportHours/60).toFixed(0)}h</span>` : '';
+    return `<button class="filter-btn ${activeSport===s?'active':''}" data-sport="${s}" onclick="setSport('${s}')">
+      ${s!=='all'?`<span class="dot" style="background:${SPORT_COLORS[s]}"></span>`:''}${label}${extra}</button>`;
+  }).join('');
+
+  // Status filters
+  const statuses = ['all','pending','completed'];
+  document.getElementById('statusFilters').innerHTML = statuses.map(s =>
+    `<button class="filter-btn ${activeStatus===s?'active':''}" data-status="${s}" onclick="setStatus('${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</button>`
+  ).join('');
+
+  // Weeks
+  const container = document.getElementById('weeksContainer');
+  container.innerHTML = weeks.map(wk => {
+    const vis = weekVisible(wk);
+    const isCurrent = wk.n === currentWeek;
+    const pct = weekCompletionPct(wk);
+    const phaseColor = PHASE_COLORS[wk.phase] || '#666';
+    const expanded = isCurrent || wk._expanded;
+
+    let daysHtml = wk.days.map((day, di) => {
+      if (!dayMatchesSport(day, activeSport) || !dayMatchesStatus(day, activeStatus, wk.n, di)) return '';
+      const date = getDayDate(wk.n, di);
+      const isRestDay = day.every(wo => wo.sport === 'rest' && wo.dur === 0);
+      const workoutsHtml = day.map((wo, wi) => {
+        const checked = isCompleted(wk.n, di, wi);
+        const key = workoutKey(wk.n, di, wi);
+        const draggable = (wo.sport !== 'rest' || wo.dur > 0) ? 'true' : 'false';
+        return `<div class="workout-item" draggable="${draggable}"
+          data-week="${wk.n}" data-day="${di}" data-wi="${wi}"
+          onclick="openModal(${wk.n},${di},${wi})"
+          ondragstart="onDragStart(event,${wk.n},${di},${wi})"
+          ondragend="onDragEnd(event)">
+          <span class="sport-badge" style="background:${SPORT_COLORS[wo.sport]}">${wo.sport.toUpperCase()}</span>
+          <span class="workout-name">${wo.name}</span>
+          <span class="workout-dur">${formatDuration(wo.dur)}</span>
+        </div>`;
+      }).join('<span class="workout-sep">+</span>');
+
+      const allChecked = day.every((wo, wi) => (wo.sport === 'rest' && wo.dur === 0) || isCompleted(wk.n, di, wi));
+      const dayCheckKey = day.length === 1 ? workoutKey(wk.n, di, 0) : null;
+
+      return `<div class="day-row ${isRestDay?'rest-day':''}"
+        data-drop-week="${wk.n}" data-drop-day="${di}"
+        ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${wk.n},${di})">
+        <span class="day-label">${DAY_NAMES[di]}</span>
+        <span class="day-date">${date.getDate()}</span>
+        <div class="workout-info">${workoutsHtml}</div>
+        <button class="check-btn ${allChecked && !isRestDay?'checked':''}" onclick="event.stopPropagation();toggleDayComplete(${wk.n},${di})" title="Mark day complete">✓</button>
+      </div>`;
+    }).join('');
+
+    return `<div class="week-card ${vis?'':'hidden'} ${isCurrent?'current-week':''} ${expanded?'expanded':''}" data-week="${wk.n}" id="week-${wk.n}">
+      <div class="week-header" onclick="toggleWeek(${wk.n})">
+        <span class="week-num">W${wk.n}</span>
+        <span class="phase-badge" style="background:${phaseColor}">${wk.phase}</span>
+        ${wk.recovery?'<span class="recovery-badge">Recovery</span>':''}
+        <span class="week-theme">${wk.theme}</span>
+        <span class="week-hours">${weekHours(wk)} hrs</span>
+        <div class="week-progress-mini"><div class="week-progress-mini-fill" style="width:${pct}%"></div></div>
+        <span class="week-chevron">▾</span>
+      </div>
+      <div class="week-body">${daysHtml}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDayComplete(weekN, dayIdx) {
+  const wk = weeks.find(w => w.n === weekN);
+  const day = wk.days[dayIdx];
+  const allDone = day.every((wo, wi) => (wo.sport === 'rest' && wo.dur === 0) || isCompleted(weekN, dayIdx, wi));
+  day.forEach((wo, wi) => {
+    if (wo.sport !== 'rest' || wo.dur > 0) {
+      const k = workoutKey(weekN, dayIdx, wi);
+      if (allDone) delete completed[k]; else completed[k] = Date.now();
+    }
+  });
+  saveCompleted(); render();
+}
+
+function toggleWeek(n) {
+  const wk = weeks.find(w => w.n === n);
+  wk._expanded = !wk._expanded;
+  const card = document.getElementById(`week-${n}`);
+  card.classList.toggle('expanded');
+}
+
+function setPhase(p) { activePhase = p; render(); }
+function setSport(s) { activeSport = s; render(); }
+function setStatus(s) { activeStatus = s; render(); }
+
+function jumpToCurrentWeek() {
+  const el = document.getElementById(`week-${getCurrentWeekNum()}`);
+  if (el) {
+    const wk = weeks.find(w => w.n === getCurrentWeekNum());
+    wk._expanded = true;
+    render();
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+  }
+}
+
+// ── Modal ──
+function openModal(weekN, dayIdx, wIdx) {
+  const wk = weeks.find(w => w.n === weekN);
+  const wo = wk.days[dayIdx][wIdx];
+  const date = getDayDate(weekN, dayIdx);
+  const done = isCompleted(weekN, dayIdx, wIdx);
+
+  document.getElementById('modalContent').innerHTML = `
+    <span class="modal-sport sport-badge" style="background:${SPORT_COLORS[wo.sport]}">${SPORT_ICONS[wo.sport] || ''} ${wo.sport.toUpperCase()}</span>
+    <h2 class="modal-title">${wo.name}</h2>
+    <div class="modal-meta">
+      ${DAY_NAMES[dayIdx]}, ${date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · Week ${weekN} · ${wk.phase}
+      ${wo.dur > 0 ? `<br>Duration: <strong>${formatDuration(wo.dur)}</strong>` : ''}
+    </div>
+    <div class="modal-desc">${wo.desc}</div>
+    <button class="modal-complete-btn ${done?'done':''}" onclick="toggleComplete(${weekN},${dayIdx},${wIdx});openModal(${weekN},${dayIdx},${wIdx})">
+      ${done ? '✓ Completed' : 'Mark as Complete'}
+    </button>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── Drag & Drop ──
+let dragData = null;
+
+function onDragStart(e, weekN, dayIdx, wIdx) {
+  dragData = { weekN, dayIdx, wIdx };
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+  const el = e.target.closest('.workout-item');
+  if (el) el.classList.add('dragging');
+  // Create custom ghost
+  const wk = weeks.find(w => w.n === weekN);
+  const wo = wk.days[dayIdx][wIdx];
+  const ghost = document.createElement('div');
+  ghost.className = 'drag-ghost';
+  ghost.innerHTML = `<span class="sport-badge" style="background:${SPORT_COLORS[wo.sport]}">${wo.sport.toUpperCase()}</span> ${wo.name}`;
+  document.body.appendChild(ghost);
+  e.dataTransfer.setDragImage(ghost, 20, 16);
+  setTimeout(() => ghost.remove(), 0);
+}
+
+function onDragEnd(e) {
+  dragData = null;
+  document.querySelectorAll('.workout-item.dragging').forEach(el => el.classList.remove('dragging'));
+  document.querySelectorAll('.day-row.drag-over').forEach(el => el.classList.remove('drag-over'));
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  const row = e.target.closest('.day-row');
+  if (row && !row.classList.contains('drag-over')) {
+    document.querySelectorAll('.day-row.drag-over').forEach(el => el.classList.remove('drag-over'));
+    row.classList.add('drag-over');
+  }
+}
+
+function onDragLeave(e) {
+  const row = e.target.closest('.day-row');
+  if (row && !row.contains(e.relatedTarget)) {
+    row.classList.remove('drag-over');
+  }
+}
+
+function onDrop(e, targetWeekN, targetDayIdx) {
+  e.preventDefault();
+  document.querySelectorAll('.day-row.drag-over').forEach(el => el.classList.remove('drag-over'));
+  if (!dragData) return;
+  const { weekN: srcWeekN, dayIdx: srcDayIdx, wIdx: srcWIdx } = dragData;
+  // Don't drop on same day
+  if (srcWeekN === targetWeekN && srcDayIdx === targetDayIdx) { dragData = null; return; }
+
+  const srcWeek = weeks.find(w => w.n === srcWeekN);
+  const tgtWeek = weeks.find(w => w.n === targetWeekN);
+  if (!srcWeek || !tgtWeek) return;
+
+  // Move the workout
+  const [workout] = srcWeek.days[srcDayIdx].splice(srcWIdx, 1);
+  // Transfer completion status
+  const oldKey = workoutKey(srcWeekN, srcDayIdx, srcWIdx);
+  const wasCompleted = completed[oldKey];
+  if (wasCompleted) delete completed[oldKey];
+
+  // If source day is empty, add a rest placeholder
+  if (srcWeek.days[srcDayIdx].length === 0) {
+    srcWeek.days[srcDayIdx].push(w('rest', 'Rest', 0, 'Rest day.'));
+  }
+
+  // If target day only has a zero-duration rest, replace it
+  if (tgtWeek.days[targetDayIdx].length === 1 &&
+      tgtWeek.days[targetDayIdx][0].sport === 'rest' &&
+      tgtWeek.days[targetDayIdx][0].dur === 0) {
+    tgtWeek.days[targetDayIdx] = [workout];
+  } else {
+    tgtWeek.days[targetDayIdx].push(workout);
+  }
+
+  // Restore completion on new position
+  if (wasCompleted) {
+    const newWIdx = tgtWeek.days[targetDayIdx].indexOf(workout);
+    completed[workoutKey(targetWeekN, targetDayIdx, newWIdx)] = wasCompleted;
+  }
+
+  // Fix completion keys for remaining workouts in source day (indices shifted)
+  reindexCompletionKeys(srcWeekN, srcDayIdx, srcWeek.days[srcDayIdx].length + 1, srcWIdx);
+
+  saveCompleted();
+  saveScheduleMods();
+  dragData = null;
+  render();
+}
+
+// When a workout is removed from a day, the indices of later workouts shift.
+// We need to update their completion keys.
+function reindexCompletionKeys(weekN, dayIdx, oldLength, removedIdx) {
+  for (let i = removedIdx + 1; i < oldLength; i++) {
+    const oldK = workoutKey(weekN, dayIdx, i);
+    const newK = workoutKey(weekN, dayIdx, i - 1);
+    if (completed[oldK]) {
+      completed[newK] = completed[oldK];
+      delete completed[oldK];
+    }
+  }
+}
+
+// ── Schedule Persistence ──
+function saveScheduleMods() {
+  // Save a lightweight representation of the current schedule
+  const mods = weeks.map(wk => ({
+    n: wk.n,
+    days: wk.days.map(day => day.map(wo => ({ sport: wo.sport, name: wo.name, dur: wo.dur, desc: wo.desc })))
+  }));
+  localStorage.setItem('im-plan-schedule', JSON.stringify(mods));
+}
+
+function loadScheduleMods() {
+  const raw = localStorage.getItem('im-plan-schedule');
+  if (!raw) return false;
+  try {
+    const mods = JSON.parse(raw);
+    mods.forEach(mod => {
+      const wk = weeks.find(w => w.n === mod.n);
+      if (wk) {
+        wk.days = mod.days.map(day => day.map(wo => w(wo.sport, wo.name, wo.dur, wo.desc)));
+      }
+    });
+    return true;
+  } catch { return false; }
+}
+
+function resetSchedule() {
+  if (confirm('Reset schedule to original? This will undo all workout moves but keep your completion data.')) {
+    localStorage.removeItem('im-plan-schedule');
+    location.reload();
+  }
+}
+
+// ── Init ──
+// Load saved schedule modifications
+const hasScheduleMods = loadScheduleMods();
+// Expand current week by default
+const cw = getCurrentWeekNum();
+const cwk = weeks.find(w => w.n === cw);
+if (cwk) cwk._expanded = true;
+render();
+</script>
+</body>
+</html>
